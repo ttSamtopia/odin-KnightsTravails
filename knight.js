@@ -23,3 +23,30 @@ export function getMoves(square) {
 
 	return moves;
 }
+
+export function knightMoves(start, end) {
+	const queue = [[start]];
+	const visited = [`${start[0]},${start[1]}`];
+	let head = 0;
+
+	while (head < queue.length) {
+		const path = queue[head++];
+		const square = path[path.length - 1];
+
+		if (square[0] === end[0] && square[1] === end[1]) {
+			console.log(`You made it in ${path.length - 1} moves! Here's your path:`);
+			path.forEach((step) => {
+				console.log(`[${step[0]},${step[1]}]`);
+			});
+			return path;
+		}
+
+		const moves = getMoves(square);
+		moves.forEach((move) => {
+			if (!visited.includes(`${move[0]},${move[1]}`)) {
+				queue.push(path.concat([move]));
+				visited.push(`${move[0]},${move[1]}`);
+			}
+		});
+	}
+}
