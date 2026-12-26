@@ -24,3 +24,6 @@ console.log(knightMoves([3, 3], [0, 0]));
 
 console.log("[3,3] to [4,3], expect 3 moves:");
 knightMoves([3, 3], [4, 3]);
+
+console.log("[0,0] to [7,7], expect 6 moves:");
+knightMoves([0, 0], [7, 7]);
